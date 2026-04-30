@@ -8,7 +8,11 @@ import org.springframework.stereotype.Repository;
  * Repository interface for database operations on TrafficData.
  * Spring Data JPA provides basic CRUD operations automatically.
  */
+import java.util.List;
+
 @Repository
 public interface TrafficDataRepository extends JpaRepository<TrafficData, Long> {
-    // We can add custom query methods here later if needed
+    
+    // Fetch top N recent traffic records
+    List<TrafficData> findTop50ByOrderByIdDesc();
 }
