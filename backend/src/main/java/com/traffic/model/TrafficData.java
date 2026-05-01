@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.time.LocalDateTime;
+
 /**
  * Entity class representing a single traffic data reading.
  * Small and simple to meet requirements.
@@ -28,15 +30,18 @@ public class TrafficData {
     // e.g. "NORMAL", "HEAVY", "CONGESTION"
     private String status;
 
+    private LocalDateTime timestamp;
+
     // Constructors
     public TrafficData() {}
 
-    public TrafficData(String locationName, double latitude, double longitude, int vehicleCount, String status) {
+    public TrafficData(String locationName, double latitude, double longitude, int vehicleCount, String status, LocalDateTime timestamp) {
         this.locationName = locationName;
         this.latitude = latitude;
         this.longitude = longitude;
         this.vehicleCount = vehicleCount;
         this.status = status;
+        this.timestamp = timestamp;
     }
 
     // Getters and Setters
@@ -86,5 +91,13 @@ public class TrafficData {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/traffic")
@@ -28,5 +29,15 @@ public class TrafficDataController {
     @GetMapping("/latest")
     public List<TrafficData> getLatestTrafficData() {
         return trafficDataService.getLatestData();
+    }
+
+    @GetMapping("/summary")
+    public List<TrafficData> getCurrentTrafficSummary() {
+        return trafficDataService.getCurrentTrafficSummary();
+    }
+
+    @GetMapping("/analytics/hourly-average")
+    public Map<String, Double> getHourlyAverage() {
+        return trafficDataService.getAverageTrafficPastHour();
     }
 }

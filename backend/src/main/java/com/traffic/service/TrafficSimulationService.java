@@ -52,7 +52,8 @@ public class TrafficSimulationService {
                 loc.latitude,
                 loc.longitude,
                 vehicleCount,
-                status
+                status,
+                java.time.LocalDateTime.now()
         );
 
         repository.save(data);
